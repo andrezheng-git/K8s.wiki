@@ -1,18 +1,19 @@
 Welcome to the K8s wiki!
 
 ### Version
+***
+| Module | version |
+| ---- | ---- |
 | Kubeadm | v1.16.0 | 
 | kubectl | v1.16.0 |
 | kube-apiserver | v1.16.0 |
 | kube-controller-manager | v1.16.0|
 | kube-proxy | v1.16.0 |
-
-
-pause | 3.1
-etcd | 3.3.15-0
-coredns | 1.6.2
-Linux kernel | 4.9.220
-docker | 19.03.12
+| pause | 3.1 |
+| etcd | 3.3.15-0 |
+| coredns | 1.6.2 |
+| Linux kernel | 4.9.220 |
+| docker | 19.03.12 |
 
 
 ### Preparation
