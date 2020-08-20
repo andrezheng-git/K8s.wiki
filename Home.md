@@ -2,8 +2,25 @@ Welcome to the K8s wiki!
 
 ### Preparation
 ***
-Kernel update:a higher kernel version would be better for kubeadm
+1. Kernel update:a higher kernel version would be better for kubeadm.  
+$ wget https://cbs.centos.org/kojifiles/packages/kernel/4.9.220/37.el7/x86_64/kernel-4.9.220-37.el7.x86_64.rpm  
+$ rpm -ivh kernel-4.9.220-37.el7.x86_64.rpm  
+$ reoot  
+$ uname -r  
 
+2. Close selinux  
+$ setenforce 0  
+$ getenforce
+
+3. Close swap portion  
+$ cat vi /etc/fstab  
+```
+/dev/mapper/centos-home /home                   xfs     defaults        0 0
+#/dev/mapper/centos-swap swap                    swap    defaults        0 0
+/dev/mapper/vgdata-lv01 /data                   xfs     defaults        0 0
+```
+$ reboot  
+$  free -h  
 
 ### Master install
 ***
