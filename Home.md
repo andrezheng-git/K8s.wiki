@@ -4,8 +4,17 @@ Welcome to the K8s wiki!
 
 Create admin and binding role for dashboard
 
-> 
-# admin-user-role-binding.yaml
+# cat admin-user.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: admin-user
+  namespace: kube-system
+
+# kubectl create -f admin-user.yaml
+
+
+# cat admin-user-role-binding.yaml
 apiVersion: rbac.authorization.k8s.io/v1beta1
 kind: ClusterRoleBinding
 metadata:
@@ -18,8 +27,13 @@ subjects:
 - kind: ServiceAccount
   name: admin-user
   namespace: kube-system
-> 
+
+# kubectl create -f  admin-user-role-binding.yaml
 
 
 
-kubectl create -f admin-user.yaml
+
+
+
+
+
