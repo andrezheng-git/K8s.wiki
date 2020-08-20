@@ -6,11 +6,11 @@ Create admin and binding role for dashboard
 
 $ cat admin-user.yaml
 
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: admin-user
-  namespace: kube-system
+`apiVersion: v1`
+`kind: ServiceAccount`
+`metadata:`
+  `name: admin-user`
+  `namespace: kube-system`
 
 $ kubectl create -f admin-user.yaml
 
