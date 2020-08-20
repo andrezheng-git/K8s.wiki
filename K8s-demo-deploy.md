@@ -83,7 +83,19 @@ And use docker to pull the images manually.
 
 ### Master install
 ***
-
+#### 1. kubeadm init --kubernetes-version=1.16.0 --pod-network-cidr=172.17.0.0/16 --apiserver-advertise-address=xx.xx.xx.xx
+#### 2. flanneld install
+```
+$ mkdir -p $HOME/.kube  
+$ cp -i /etc/kubernetes/admin.conf $HOME/.kube/config  
+$ chown $(id -u):$(id -g) $HOME/.kube/config  
+```
+#### 3. flanneld install
+```
+$ kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml  
+$ systemctl restart docker  
+$ kubectl get nodes 
+```
 #### 6. for demo, allow anonymous access
 $ kubectl create clusterrolebinding test:anonymous --clusterrole=cluster-admin --user=system:anonymous
 
