@@ -19,8 +19,16 @@ $ cat vi /etc/fstab
 #/dev/mapper/centos-swap swap                    swap    defaults        0 0
 /dev/mapper/vgdata-lv01 /data                   xfs     defaults        0 0
 ```
-$ reboot  
-$  free -h  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ reboot  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ free -h  
+
+### Docker install
+***
+docker mirror config:
+$ cat /etc/docker/daemon.json
+```
+{"registry-mirrors": ["http://f1361db2.m.daocloud.io"]}
+```
 
 ### Master install
 ***
