@@ -84,17 +84,20 @@ And use docker to pull the images manually.
 ### Master install
 ***
 
+#### 6. for demo, allow anonymous access
+$ kubectl create clusterrolebinding test:anonymous --clusterrole=cluster-admin --user=system:anonymous
+
 
 
 ### Node install
 ***
 #### 1. Pull the images manully
-$ docker pull quay.io/coreos/flannel:v0.12.0-amd64
-$ docker pull k8s.gcr.io/kube-proxy:v1.16.0
-$ docker pull k8s.gcr.io/pause:3.1
+$ docker pull quay.io/coreos/flannel:v0.12.0-amd64  
+$ docker pull k8s.gcr.io/kube-proxy:v1.16.0  
+$ docker pull k8s.gcr.io/pause:3.1  
 
 #### 2. From master, gain the token for nodes to join.
-$ kubeadm token create --print-join-command
+$ kubeadm token create --print-join-command  
 
 #### 3. Join node to master
 $ kubeadm join 192.168.242.138:6443 --token XXXXXXXXXXX  --discovery-token-ca-cert-hash sha256:XXXXXXXXXXXXX
@@ -102,7 +105,7 @@ $ kubeadm join 192.168.242.138:6443 --token XXXXXXXXXXX  --discovery-token-ca-ce
 
 ### dashboard install
 ***
-####1.
+####1. 
 
 
 
