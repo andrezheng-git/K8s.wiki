@@ -18,17 +18,17 @@ Welcome to the K8s wiki!
 
 ### Preparation
 ***
-1. Kernel update:a higher kernel version would be better for kubeadm.  
+#### 1. Kernel update:a higher kernel version would be better for kubeadm.  
 $ wget https://cbs.centos.org/kojifiles/packages/kernel/4.9.220/37.el7/x86_64/kernel-4.9.220-37.el7.x86_64.rpm  
 $ rpm -ivh kernel-4.9.220-37.el7.x86_64.rpm  
 $ reoot  
 $ uname -r  
 
-2. Close selinux  
+#### 2. Close selinux  
 $ setenforce 0  
 $ getenforce
 
-3. Close swap portion  
+#### 3. Close swap portion  
 $ cat vi /etc/fstab  
 ```
 /dev/mapper/centos-home /home                   xfs     defaults        0 0
@@ -38,14 +38,14 @@ $ cat vi /etc/fstab
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ reboot  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ free -h  
 
-4. Docker install
+#### 4. Docker install
 To accelerate the download speed, docker mirror url could be config as follows:  
 $ cat /etc/docker/daemon.json   
 ```
 {"registry-mirrors": ["http://f1361db2.m.daocloud.io"]}
 ```
 
-5. yum repo config   
+#### 5. yum repo config   
 $ cat /etc/yum.repos.d/kubernetes.repo  
 ```
 [kubernetes]
@@ -59,15 +59,15 @@ http://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg
 
 ```
 
-6. kubeadm,kubelet,kubectl install   
+#### 6. kubeadm,kubelet,kubectl install   
 $ yum install -y kubelet-1.16.0 kubeadm-1.16.0 kubectl-1.16.0 --disableexcludes=kubernetes  
 $ systemctl enable kubelet && systemctl start kubelet   
 
-7. iptalbes config 
+#### 7. iptalbes config 
 $ echo 1 > /proc/sys/net/bridge/bridge-nf-call-iptables   
 $ echo 1 > /proc/sys/net/ipv4/ip_forward    
 
-8. kubeadm images pull
+#### 8. kubeadm images pull
 To pull the images needed manually.
 $ kubeadm config images list
 ```
