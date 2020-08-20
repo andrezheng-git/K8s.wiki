@@ -68,7 +68,7 @@ $ echo 1 > /proc/sys/net/bridge/bridge-nf-call-iptables
 $ echo 1 > /proc/sys/net/ipv4/ip_forward    
 
 #### 8. kubeadm images pull
-To pull the images needed manually.
+To pull the images required manually.
 $ kubeadm config images list
 ```
 k8s.gcr.io/kube-apiserver:v1.16.0
@@ -88,17 +88,21 @@ And use docker to pull the images manually.
 
 ### Node install
 ***
-1. From master, gain the token for nodes to join.
+#### 1. Pull the images manully
+$ docker pull quay.io/coreos/flannel:v0.12.0-amd64
+$ docker pull k8s.gcr.io/kube-proxy:v1.16.0
+$ docker pull k8s.gcr.io/pause:3.1
+
+#### 2. From master, gain the token for nodes to join.
 $ kubeadm token create --print-join-command
 
-2. Pull the images manully
-$ docker pull quay.io/coreos/flannel:v0.12.0-amd64
-$ docker pull 
+#### 3. Join node to master
+$ kubeadm join 192.168.242.138:6443 --token XXXXXXXXXXX  --discovery-token-ca-cert-hash sha256:XXXXXXXXXXXXX
 
 
-
-### dashboard deploy.
+### dashboard install
 ***
+####1.
 
 
 
