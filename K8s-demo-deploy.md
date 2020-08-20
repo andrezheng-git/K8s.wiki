@@ -48,7 +48,7 @@ To accelerate the download speed, docker mirror url could be config as follows:
 $ cat /etc/docker/daemon.json   
 ```
 ```
-{"registry-mirrors": ["http://f1361db2.m.daocloud.io"]}
+{"registry-mirrors": ["https://f4qs770y.mirror.aliyuncs.com"]}
 ```
 
 #### 5. yum repo config   
