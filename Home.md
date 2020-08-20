@@ -1,5 +1,20 @@
 Welcome to the K8s wiki!
 
+### Version
+| Kubeadm | v1.16.0 | 
+| kubectl | v1.16.0 |
+| kube-apiserver | v1.16.0 |
+| kube-controller-manager | v1.16.0|
+| kube-proxy | v1.16.0 |
+
+
+pause | 3.1
+etcd | 3.3.15-0
+coredns | 1.6.2
+Linux kernel | 4.9.220
+docker | 19.03.12
+
+
 ### Preparation
 ***
 1. Kernel update:a higher kernel version would be better for kubeadm.  
@@ -22,21 +37,62 @@ $ cat vi /etc/fstab
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ reboot  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ free -h  
 
-### Docker install
-***
-docker mirror config:
-$ cat /etc/docker/daemon.json
+4. Docker install
+To accelerate the download speed, docker mirror url could be config as follows:  
+$ cat /etc/docker/daemon.json   
 ```
 {"registry-mirrors": ["http://f1361db2.m.daocloud.io"]}
 ```
+
+5. yum repo config   
+$ cat /etc/yum.repos.d/kubernetes.repo  
+```
+[kubernetes]
+name=Kubernetes
+baseurl=http://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=0
+repo_gpgcheck=0
+gpgkey=http://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg
+http://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg
+
+```
+
+6. kubeadm,kubelet,kubectl install   
+$ yum install -y kubelet-1.16.0 kubeadm-1.16.0 kubectl-1.16.0 --disableexcludes=kubernetes  
+$ systemctl enable kubelet && systemctl start kubelet   
+
+7. iptalbes config 
+$ echo 1 > /proc/sys/net/bridge/bridge-nf-call-iptables   
+$ echo 1 > /proc/sys/net/ipv4/ip_forward    
+
+8. kubeadm images pull
+To pull the images needed manually.
+$ kubeadm config images list
+```
+k8s.gcr.io/kube-apiserver:v1.16.0
+k8s.gcr.io/kube-controller-manager:v1.16.0
+k8s.gcr.io/kube-scheduler:v1.16.0
+k8s.gcr.io/kube-proxy:v1.16.0
+k8s.gcr.io/pause:3.1
+k8s.gcr.io/etcd:3.3.15-0
+k8s.gcr.io/coredns:1.6.2
+```
+And use docker to pull the images manually.
 
 ### Master install
 ***
 
 
 
-### Node deploy.
+### Node install
 ***
+1. From master, gain the token for nodes to join.
+$ kubeadm token create --print-join-command
+
+2. Pull the images manully
+$ docker pull quay.io/coreos/flannel:v0.12.0-amd64
+$ docker pull 
 
 
 
