@@ -95,7 +95,8 @@ And use docker to pull the images manually.
 
 ### Master install
 ***
-#### 1. kubeadm init --kubernetes-version=1.16.0 --pod-network-cidr=172.17.0.0/16 --apiserver-advertise-address=xx.xx.xx.xx
+#### 1. Initialization
+```kubeadm init --kubernetes-version=1.16.0 --pod-network-cidr=172.17.0.0/16 --apiserver-advertise-address=xx.xx.xx.xx```
 #### 2. flanneld install
 ```
 $ mkdir -p $HOME/.kube  
