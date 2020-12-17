@@ -93,7 +93,7 @@ k8s.gcr.io/coredns:1.6.2
 ```
 And use docker to pull the images manually.
 
-Use mirror and then tag again
+If connection timeout, use the mirror to pull images and then tag again like this
 ```
 $ docker pull mirrorgooglecontainers/kube-apiserver:v1.16.0
 $ docker tag docker.io/mirrorgooglecontainers/kube-apiserver:v1.16.0 k8s.gcr.io/kube-apiserver:v1.16.0  
