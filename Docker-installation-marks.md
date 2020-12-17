@@ -4,3 +4,6 @@ $ wget http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo -O /etc/y
 $ yum install docker-ce-<VERSION-STRING> docker-ce-cli-<VERSION-STRING> containerd.io
 
 ```
+If manually download rpm from https://download.docker.com/linux/centos/
+ 
+
