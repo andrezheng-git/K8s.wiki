@@ -5,5 +5,9 @@ $ yum install docker-ce-<VERSION-STRING> docker-ce-cli-<VERSION-STRING> containe
 
 ```
 If manually download rpm from https://download.docker.com/linux/centos/
+
+yum install nfs-utils 
+nfs exports settings:
+
  
 
