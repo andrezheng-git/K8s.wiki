@@ -95,6 +95,8 @@ And use docker to pull the images manually.
 
 If connection timeout, use the mirror to pull images and then tag again like this
 ```
+$ docker search kube-apiserver
+images list
 $ docker pull mirrorgooglecontainers/kube-apiserver:v1.16.0
 $ docker tag docker.io/mirrorgooglecontainers/kube-apiserver:v1.16.0 k8s.gcr.io/kube-apiserver:v1.16.0  
 ```
