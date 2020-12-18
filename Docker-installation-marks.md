@@ -16,6 +16,12 @@ $ ifconfig
 cni0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.XXXX netmask 255.255.255.0  broadcast 172.XXXX
 
+
+```
+iptables -P OUTPUT ACCEPT && iptables -P FORWARD ACCEPT && iptables -F && iptables -L -n
+
+systemctl stop kubelet && systemctl stop docker && ifconfig cni0 down && ifconfig flannel.1 down && ifconfig docker0 down && ip link delete cni0 && ip link delete flannel.1 && systemctl start docker && systemctl start kubelet
+```
 $ vim /run/flannel/subnet.env 
 ```
 delete the wrong cni
