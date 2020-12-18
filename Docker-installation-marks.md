@@ -5,9 +5,22 @@ $ yum install docker-ce-<VERSION-STRING> docker-ce-cli-<VERSION-STRING> containe
 
 ```
 If manually download rpm from https://download.docker.com/linux/centos/
-
+```
 yum install nfs-utils 
 nfs exports settings:
+```
 
- 
+cni0 IP address wrong, check the cni0 and flannel subnet.env
+```
+$ ifconfig
+cni0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 172.XXXX netmask 255.255.255.0  broadcast 172.XXXX
+
+$ vim /run/flannel/subnet.env 
+```
+delete the wrong cni
+```
+$ ifconfig cni0 down
+$ ip link delete cni0
+``` 
 
