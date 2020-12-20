@@ -30,3 +30,8 @@ $ ifconfig cni0 down
 $ ip link delete cni0
 ``` 
 
+
+
+####For changing the port range of NodePort
+http://www.thinkcode.se/blog/2019/02/20/kubernetes-service-node-port-range
+Take care of the backup file automatically generated in the same direction. Delete the bakupfile and the api-server pod would restart using the updated yaml. 
