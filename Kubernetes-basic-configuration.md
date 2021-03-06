@@ -112,23 +112,21 @@ $ yum clean all
 
 ```
 
-6. 
+### 6. Network check
 cni0 IP address wrong, check the cni0 and flannel subnet.env
 ```
 $ ifconfig
 cni0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.XXXX netmask 255.255.255.0  broadcast 172.XXXX
 
+## set iptalbes 
+$ iptables -P OUTPUT ACCEPT && iptables -P FORWARD ACCEPT && iptables -F && iptables -L -n
 
-```
-iptables -P OUTPUT ACCEPT && iptables -P FORWARD ACCEPT && iptables -F && iptables -L -n
+$ systemctl stop kubelet && systemctl stop docker && ifconfig cni0 down && ifconfig flannel.1 down && ifconfig docker0 down && ip link delete cni0 && ip link delete flannel.1 && systemctl start docker && systemctl start kubelet
 
-systemctl stop kubelet && systemctl stop docker && ifconfig cni0 down && ifconfig flannel.1 down && ifconfig docker0 down && ip link delete cni0 && ip link delete flannel.1 && systemctl start docker && systemctl start kubelet
-```
 $ vim /run/flannel/subnet.env 
-```
-delete the wrong cni
-```
+##delete the wrong cni
+
 $ ifconfig cni0 down
 $ ip link delete cni0
 ``` 
