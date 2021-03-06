@@ -66,4 +66,18 @@ $ ip link delete flannel.1
 $ systemctl start docker
 $ systemctl start kublet
 $ kubeadm reset
+
+## docker default brdge confige
+$ cat /etc/docker/daemon.json
+{
+ bip: "172.15.0.0"
+}
+
+## or 
+dockerd --bridge==
+
 ```
+
+### 4. docker pull speed up
+
+
