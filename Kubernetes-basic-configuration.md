@@ -74,10 +74,23 @@ $ cat /etc/docker/daemon.json
 }
 
 ## or 
-dockerd --bridge==
+dockerd --bridge== mybridge
+
+## docker network check
+$ docker network list
+$ docker network inspect mybridge
 
 ```
 
 ### 4. docker pull speed up
+Back up some docker mirror addresses
+```
+{
+    "registry-mirrors": ["https://docker.mirrors.ustc.edu.cn", "http://hub-mirror.c.163.com", "https://registry.docker-cn.com"]
+}
+```
+
+### 5.
+
 
 
