@@ -1,10 +1,50 @@
 ### 1. NFS
 
 ```
+## nfs server
 $ vi /etc/exports
 
 /root/mounttest *(insecure,rw,sync,all_squash)
 
 ## to let the exports configuration 
 $ exportfs -rv
+
+## to show the mount info on  server 
+$ showmount
+
+## nfs client
+## to show the client mount info  
+$ df 
 ```
+
+### 2. Systemctl & Docker configuration
+Different docker version, the conf files are different.
+#### The .service start file configuration
+```
+$ systemctl status docker
+docker.service - Docker Application Container Engine
+**   Loaded: loaded (/usr/lib/systemd/system/docker.service; disabled; vendor preset: disabled)**
+   Active: active (running) since Thu 2021-03-04 23:47:28 CST; 1 day 11h ago
+     Docs: https://docs.docker.com
+ Main PID: 87260 (dockerd)
+    Tasks: 36
+   Memory: 1.0G
+   CGroup: /system.slice/docker.service
+           └─87260 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+## /usr/lib/systemd/system/docker.service is the docker service start configuration file.
+
+$ systemctl daemond-reload
+$ systemctl restart docker
+```
+
+#### the daemon.json start configuration
+```
+$ cat /etc/docker/daemon.json
+{
+  "registry-mirrors": ["https://f4qs770y.mirror.aliyuncs.com"],
+  "bip": "172.15.1.1/16"
+}
+```
+
+### 3. network bridges
+
