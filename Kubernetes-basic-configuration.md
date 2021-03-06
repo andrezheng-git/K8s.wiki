@@ -42,9 +42,17 @@ $ systemctl restart docker
 $ cat /etc/docker/daemon.json
 {
   "registry-mirrors": ["https://f4qs770y.mirror.aliyuncs.com"],
-  "bip": "172.15.1.1/16"
+  "bip": "172.15.1.1/16"l  
 }
 ```
 
 ### 3. network bridges
+#### brctl
+brctl is a bridge control tool. For docker and kubernetes, docker bridge and flannel would use network bridge to build the kubernetes cluster network. 
+```
+$ yum install bridge-utils
 
+
+## docker 
+$ 
+```
